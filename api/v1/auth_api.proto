@@ -1,0 +1,42 @@
+syntax = "proto3";
+package v1;
+option go_package = "/v1";
+
+import "v1/account.proto";
+import "google/api/annotations.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+// AuthApi
+service AuthApi {
+  rpc LoginStart (LoginStartRequest) returns (LoginStartResponse) {
+    option(google.api.http) = {
+      post: "/api/v1/auth/login-start"
+      body: "*"
+    };
+  };
+  rpc LoginConfirm (LoginConfirmRequest) returns (LoginConfirmResponse) {
+    option(google.api.http) = {
+      get: "/api/v1/auth/login-confirm"
+    };
+  };
+}
+
+// LoginStart Request
+message LoginStartRequest {
+  string email = 1;
+}
+
+// LoginStart Response
+message LoginStartResponse {
+  string message = 1;
+}
+
+// LoginConfirm Request
+message LoginConfirmRequest {
+  string token = 1;
+}
+
+// LoginConfirm Response
+message LoginConfirmResponse {
+  Account account = 1;
+}

@@ -1,0 +1,15 @@
+syntax = "proto3";
+package v1;
+option go_package = "/v1";
+
+import "google/protobuf/timestamp.proto";
+
+// Account model
+message Account {
+  int64 id = 1;
+  string email = 2;
+  string display_name = 3;
+  google.protobuf.Timestamp created_at = 4;
+  bool is_admin = 5;
+  bool is_moderator = 6;
+}

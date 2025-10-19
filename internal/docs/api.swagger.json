@@ -7,7 +7,7 @@
   },
   "tags": [
     {
-      "name": "Api"
+      "name": "AuthApi"
     }
   ],
   "consumes": [
@@ -17,14 +17,14 @@
     "application/json"
   ],
   "paths": {
-    "/api/v1/error": {
-      "post": {
-        "operationId": "Api_Errored",
+    "/api/v1/auth/login-confirm": {
+      "get": {
+        "operationId": "AuthApi_LoginConfirm",
         "responses": {
           "200": {
             "description": "A successful response.",
             "schema": {
-              "$ref": "#/definitions/v1ErroredResponse"
+              "$ref": "#/definitions/v1LoginConfirmResponse"
             }
           },
           "400": {
@@ -66,27 +66,25 @@
         },
         "parameters": [
           {
-            "name": "body",
-            "in": "body",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/v1ErroredRequest"
-            }
+            "name": "token",
+            "in": "query",
+            "required": false,
+            "type": "string"
           }
         ],
         "tags": [
-          "Api"
+          "AuthApi"
         ]
       }
     },
-    "/api/v1/hello": {
+    "/api/v1/auth/login-start": {
       "post": {
-        "operationId": "Api_Hello",
+        "operationId": "AuthApi_LoginStart",
         "responses": {
           "200": {
             "description": "A successful response.",
             "schema": {
-              "$ref": "#/definitions/v1HelloResponse"
+              "$ref": "#/definitions/v1LoginStartResponse"
             }
           },
           "400": {
@@ -132,17 +130,37 @@
             "in": "body",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/v1HelloRequest"
+              "$ref": "#/definitions/v1LoginStartRequest"
             }
           }
         ],
         "tags": [
-          "Api"
+          "AuthApi"
         ]
       }
     }
   },
   "definitions": {
+    "v1Account": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "int64"
+        },
+        "email": {
+          "type": "string"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "title": "Account model"
+    },
     "v1Error": {
       "type": "object",
       "properties": {
@@ -156,29 +174,35 @@
         "details": {
           "type": "object"
         }
-      }
+      },
+      "title": "Error model"
     },
-    "v1ErroredRequest": {
-      "type": "object"
-    },
-    "v1ErroredResponse": {
-      "type": "object"
-    },
-    "v1HelloRequest": {
+    "v1LoginConfirmResponse": {
       "type": "object",
       "properties": {
-        "name": {
+        "account": {
+          "$ref": "#/definitions/v1Account"
+        }
+      },
+      "title": "LoginConfirm Response"
+    },
+    "v1LoginStartRequest": {
+      "type": "object",
+      "properties": {
+        "email": {
           "type": "string"
         }
-      }
+      },
+      "title": "LoginStart Request"
     },
-    "v1HelloResponse": {
+    "v1LoginStartResponse": {
       "type": "object",
       "properties": {
         "message": {
           "type": "string"
         }
-      }
+      },
+      "title": "LoginStart Response"
     }
   }
 }

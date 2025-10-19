@@ -80,6 +80,7 @@ option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_swagger) = {
   }
 };
 
+// Error model
 message Error {
   int64 code = 1;
   string message = 2;
